@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安裝 LuaJIT
+        run: sudo apt-get update && sudo apt-get install -y luajit
+      - name: 單元測試
+        working-directory: kindle/dashboard.koplugin
+        run: luajit spec/run.lua
+      - name: 規格檢查（索引雜湊、案例追溯、機敏掃描）
+        run: sh tools/spec-check.sh
+      - name: 資料範例與程式一致（docs/data-examples.md）
+        run: luajit tools/data-examples.lua | diff - docs/data-examples.md

@@ -1,0 +1,52 @@
+# Secrets & personal data — never commit
+config.sh
+*.conf.local
+rclone.conf
+*token*.json
+*.pem
+*.key
+id_*
+*_key
+*_key.pub
+secrets/
+# runtime caches pulled from the device / APIs
+cache/
+*.log
+# macOS
+.DS_Store
+._*
+ref/
+# fonts are downloaded by tools/fetch-fonts.sh (SIL OFL, too large for git)
+kindle/dashboard.koplugin/fonts/*.otf
+.venv/
+
+# 本機代理設定（AGENTS.md 才是正式規則）
+CLAUDE.md
+.claude/
+.codex/
+.mcp.json
+# Google 用戶端憑證（只送到 Kindle）
+client_secret*.json
+# Kindle 上的設定、快取與日誌（含行事曆網址、日曆名稱或真實資料）
+sources.json
+cities.json
+google_client.json
+events.json
+tasks.json
+weather.json
+panel_status.json
+ssh_log.txt
+# 其他常見憑證與金鑰
+credentials*.json
+service-account*.json
+.env
+.env.*
+.netrc
+*.p12
+*.jks
+*.pub
+# 實機截圖含真實行程，只放在 cache/
+/*.png
+# 其他代理工具的本機設定
+GEMINI.md
+.gemini/
