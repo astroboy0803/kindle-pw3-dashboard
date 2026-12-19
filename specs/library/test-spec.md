@@ -2,7 +2,7 @@
 
 ## 驗收原則
 
-- 純邏輯以 luajit 測試；實際下載由 [plugin](../plugin/test-spec.md) PLG-M07–M09 實機驗證。
+- 純邏輯以 luajit 測試；實際下載由 [plugin](../plugin/test-spec.md) PLG-M07–M10 實機驗證。
 
 ## 測試範圍
 

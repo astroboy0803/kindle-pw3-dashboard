@@ -25,5 +25,5 @@
 
 | ID | 步驟 | 預期 |
 |---|---|---|
-| HTTP-M01 | 關閉 Wi-Fi 後觸發更新 | 不當機；`crash.log` 只有 `dashboard` 的警告，沒有 Lua 錯誤堆疊 |
+| HTTP-M01 | 關閉 Wi-Fi 後觸發更新 | 不當機；`crash.log` 只有 `dashboard` 的警告，沒有 Lua 錯誤堆疊（2026-12-20 已驗證） |
 | HTTP-M02 | 正常網路下整點更新 | 天氣、假日、Google、工作 都更新（見 [hourly-refresh](../workflows/hourly-refresh/test-spec.md)） |
