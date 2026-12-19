@@ -32,5 +32,4 @@
 | PLG-M07 | Drive「Kindle 書庫」放一本新書，按「看板 → 同步書庫」 | 先提示開始同步；完成後列出新書書名，檔案瀏覽器「Kindle 書庫」出現該書（PLG-B08）（2026-12-20 已驗證） |
 | PLG-M08 | 沒有新書時再按一次 | 顯示「書庫已是最新，沒有新書」（2026-12-20 已驗證） |
 | PLG-M09 | 關閉 Wi-Fi 後按同步 | KOReader 先詢問或自動開 Wi-Fi；連上後照常同步並顯示結果（2026-12-20 已驗證） |
-| PLG-M10 | Wi-Fi 開著但無法上網（例如路由器斷開對外網路）時按同步 | 顯示同步失敗的提示，不當機。狀態：未執行 |
 | PLG-M05 | 勾選自動開啟後，在 Kindle 執行 `grep dashboard_autostart /mnt/us/koreader/settings.reader.lua` | 立即找到 `= true`（PLG-B06） |

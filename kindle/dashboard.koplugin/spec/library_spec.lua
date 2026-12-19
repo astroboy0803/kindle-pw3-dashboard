@@ -65,3 +65,31 @@ describe("library.message", function()
         truthy(L.message{ ok = false, copied = {} }:find("Wi-Fi", 1, true))
     end)
 end)
+
+-- 模擬 Wi-Fi 已連線但上不了網：rclone 查不到 Google 的網域，重試後放棄（自編的 rclone 輸出格式）。
+describe("library 上不了網（模擬 rclone 輸出）", function()
+    local NO_DNS = 'dial tcp: lookup www.googleapis.com: no such host'
+    local offline = table.concat({
+        "2026/12/20 03:00:01 NOTICE: gdrive: This remote uses rclone's shared client_id",
+        "2026/12/20 03:00:01 ERROR : : error reading source root directory: couldn't list directory: Get \"https://www.googleapis.com/drive/v3/files\": " .. NO_DNS,
+        "2026/12/20 03:00:01 ERROR : Attempt 1/3 failed with 1 errors and: " .. NO_DNS,
+        "2026/12/20 03:00:02 ERROR : Attempt 2/3 failed with 1 errors and: " .. NO_DNS,
+        "2026/12/20 03:00:03 ERROR : Attempt 3/3 failed with 1 errors and: " .. NO_DNS,
+        "2026/12/20 03:00:03 Failed to copy: " .. NO_DNS,
+    }, "\n")
+    it("一本都沒下載：判定失敗並提示確認 Wi-Fi", function()
+        local r = L.parse(offline, "1\n") -- done 檔內容是 rclone 的結束碼加換行
+        falsy(r.ok)
+        eq(r.copied, {})
+        eq(L.message(r), "書庫同步失敗：請確認 Wi-Fi 已連線")
+    end)
+    it("下載到一半斷線：失敗訊息附上已下載本數", function()
+        local partial = "2026/12/20 03:00:01 INFO  : 書A.epub: Copied (new)\n"
+            .. "2026/12/20 03:00:09 ERROR : 書B.pdf: Failed to copy: " .. NO_DNS .. "\n"
+            .. "2026/12/20 03:00:09 Failed to copy: " .. NO_DNS
+        local r = L.parse(partial, "1\n")
+        falsy(r.ok)
+        eq(r.copied, { "書A.epub" })
+        eq(L.message(r), "書庫同步失敗：請確認 Wi-Fi 已連線（已下載 1 本）")
+    end)
+end)

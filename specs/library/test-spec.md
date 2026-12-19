@@ -2,7 +2,7 @@
 
 ## 驗收原則
 
-- 純邏輯以 luajit 測試；實際下載由 [plugin](../plugin/test-spec.md) PLG-M07–M10 實機驗證。
+- 純邏輯以 luajit 測試；實際下載由 [plugin](../plugin/test-spec.md) PLG-M07–M09 實機驗證；上不了網等少見的失敗情境以模擬的 rclone 輸出測試（LIB-T10、T11）。
 
 ## 測試範圍
 
@@ -21,6 +21,8 @@
 | LIB-T07 | 沒有新書 | LIB-B06 | 成功、0 本 | message | 「書庫已是最新，沒有新書」 |
 | LIB-T08 | 多本 | LIB-B06 | 7 本 | message | 列前 5 本與總數 |
 | LIB-T09 | 失敗訊息 | LIB-B06 | 失敗 | message | 提示 Wi-Fi |
+| LIB-T10 | 上不了網（模擬） | LIB-B05、B06 | Wi-Fi 已連線但查不到 Google 網域：rclone 重試 3 次後放棄、結束碼 `1` | parse → message | 失敗、0 本；「書庫同步失敗：請確認 Wi-Fi 已連線」 |
+| LIB-T11 | 下載到一半斷線（模擬） | LIB-B05、B06 | 下載 1 本後連線中斷、結束碼 `1` | parse → message | 失敗；訊息附「（已下載 1 本）」 |
 
 ## 測試實作
 
@@ -35,3 +37,5 @@
 | LIB-T07 | `spec/library_spec.lua` › `library.message` › `沒有新書` |
 | LIB-T08 | `spec/library_spec.lua` › `library.message` › `列出書名，超過 5 本只列前 5 本` |
 | LIB-T09 | `spec/library_spec.lua` › `library.message` › `失敗時提示 Wi-Fi` |
+| LIB-T10 | `spec/library_spec.lua` › `library 上不了網（模擬 rclone 輸出）` › `一本都沒下載：判定失敗並提示確認 Wi-Fi` |
+| LIB-T11 | `spec/library_spec.lua` › `library 上不了網（模擬 rclone 輸出）` › `下載到一半斷線：失敗訊息附上已下載本數` |
