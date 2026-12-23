@@ -29,11 +29,11 @@
 | `kindle/dashboard.koplugin/sample/summary.lua` | `7769397a78020c02455c618404cadbf7b6d4d32406f15574bf8bddfee657d4fb` | [sample/spec.md](sample/spec.md) |
 | `kindle/dashboard.koplugin/tools/oauth_setup.lua` | `feeba318e9df7b8cdd9e1beaeb857bfef0a0dabe228037c704a4bfabc91a5d91` | [oauth_setup/spec.md](oauth_setup/spec.md) |
 | `tools/_common.sh` | `a433644bc5a601879db7b84c5972a8587dd440cd3cd51a054821be81523a053c` | [tools/spec.md](tools/spec.md) |
-| `tools/deploy.sh` | `7724d8928621c63acad0359e4226dabe245e90effa8a917f31067103eab36b08` | [tools/spec.md](tools/spec.md) |
+| `tools/deploy.sh` | `2a84e2c77820823ab99d584e5c0f36f3370f4f04a59a91461c92c1294c3683b4` | [tools/spec.md](tools/spec.md) |
 | `tools/fetch-fonts.sh` | `7bdc03d98d4553b72b99a578d05bac2fa3918336ffa20269336142647c0592a2` | [tools/spec.md](tools/spec.md) |
 | `tools/google-auth.sh` | `3c6be677957333a41d9c49d33cc9c9127c4c4c958d88dcec0722e3fbff592a3d` | [oauth_setup/spec.md](oauth_setup/spec.md) |
 | `tools/kor-restart.sh` | `d51dcde6fca4abb40a4d5a606a37a5a89d138faee888fcfd0d74bd259af07d12` | [tools/spec.md](tools/spec.md) |
 | `tools/screenshot.sh` | `459635f55a4c19cc64d53f890c8fd9fa2550a1de491a0f3f42043eda53601b66` | [tools/spec.md](tools/spec.md) |
 | `tools/spec-check.sh` | `777603108ea7f8c29965ead6471c2601b784374b9101569ee2c4f32205922639` | [tools/spec.md](tools/spec.md) |
-| `tools/weather-setup.sh` | `64bcc942a8b56c437e29178d6e60172bbc142da033d7636a901a77d0742e1233` | [tools/spec.md](tools/spec.md) |
+| `tools/weather-setup.sh` | `335a09fbe48bcdb24730bbe902520112fdf88a90ae0510e544ddbafe7eab4c61` | [tools/spec.md](tools/spec.md) |
 | `tools/data-examples.lua` | `5c22d926b5d186d279f8de7a4341342f453688dcdf56f8479d025b7a81e0704f` | [tools/spec.md](tools/spec.md) |

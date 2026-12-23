@@ -14,3 +14,10 @@ fi
   $SSH 'cd /mnt/us/koreader/plugins && rm -rf dashboard.koplugin.new && mkdir dashboard.koplugin.new &&
         tar xf - -C dashboard.koplugin.new && rm -rf dashboard.koplugin && mv dashboard.koplugin.new dashboard.koplugin'
 echo "deployed to $KINDLE_IP"
+
+# First-time weather setup (interactive only): if weather_config.json is missing on the Kindle,
+# run weather-setup.sh so deployment and CWA/Wi-Fi setup happen in one step.
+if [ -t 0 ] && ! $SSH 'test -s /mnt/us/koreader/settings/dashboard/weather_config.json'; then
+  echo "Kindle 尚未設定 weather_config.json，進入互動設定（直接按 Enter 可略過）："
+  sh "$ROOT/tools/weather-setup.sh"
+fi

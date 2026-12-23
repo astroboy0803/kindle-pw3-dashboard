@@ -113,22 +113,36 @@ $SCP "$TMP_JSON" "root@$KINDLE_IP:$REMOTE_FILE.tmp" >/dev/null
 $SSH "chmod 600 '$REMOTE_FILE.tmp' && mv '$REMOTE_FILE.tmp' '$REMOTE_FILE'"
 echo "已寫入 Kindle：$REMOTE_FILE"
 
-echo "正在實機測試抓取天氣..."
+echo "正在實機測試抓取 CWA 天氣..."
 $SSH 'cd /mnt/us/koreader && LD_LIBRARY_PATH=./libs ./luajit -e "
 package.path = \"plugins/dashboard.koplugin/?.lua;common/?.lua;frontend/?.lua;./?.lua\"
 package.cpath = \"common/?.so;libs/?.so;./?.so\"
-local settings = require(\"dashboard/settings\")
-local fetcher = require(\"dashboard/fetcher\")
-local wcfg = settings.load_weather_config()
-local c = fetcher.refresh_locations(wcfg, os.date(\"*t\"))
-local loc = c.current_loc or {}
-local cur = c.wx and c.wx.cur
-if cur then
-    print(string.format(\"✓ 成功！目前位置：%s（%s）來源：%s，現溫 %s°，體感 %s°，預報 %d 天\",
-        tostring(loc.name), tostring(loc.loc_source), tostring(cur.source or \"open-meteo\"),
-        tostring(cur.temp), tostring(cur.feels), #(cur.days or {})))
+local rj = require(\"rapidjson\")
+local http = require(\"socket.http\")
+local ltn12 = require(\"ltn12\")
+local cwa = require(\"dashboard/cwa\")
+local f = io.open(\"/mnt/us/koreader/settings/dashboard/weather_config.json\")
+local cfg = f and rj.decode(f:read(\"*a\")) or {}
+if f then f:close() end
+if not cfg.cwa_api_key or cfg.cwa_api_key == \"\" then
+    print(\"（未填 CWA 授權碼，將使用 Open-Meteo 免費預報）\")
+    os.exit(0)
+end
+local loc = (cfg.favorites and cfg.favorites[1]) or { city = \"台北\", district = \"內湖區\" }
+local function get_json(url)
+    local t = {}
+    local ok, code = http.request{ url = url, sink = ltn12.sink.table(t) }
+    if not ok or code ~= 200 then return nil, code end
+    return rj.decode(table.concat(t))
+end
+local j7, e7 = get_json(cwa.url_7d(loc.city, loc.district, cfg.cwa_api_key))
+local j3 = get_json(cwa.url_3d(loc.city, loc.district, cfg.cwa_api_key))
+local p, pe = j7 and cwa.parse(j3, j7, os.date(\"*t\"), loc.district) or nil, e7
+if p then
+    print(string.format(\"✓ CWA 測試成功！%s・%s 現溫 %s°，體感 %s°，預報 %d 天\",
+        tostring(loc.city), tostring(loc.district), tostring(p.temp), tostring(p.feels), #(p.days or {})))
 else
-    print(\"✗ 抓取失敗，請確認授權碼或網路連線\")
+    print(\"✗ CWA 測試失敗：\", tostring(pe))
     os.exit(1)
 end
 "'
