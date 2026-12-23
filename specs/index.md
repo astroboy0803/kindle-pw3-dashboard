@@ -35,4 +35,5 @@
 | `tools/kor-restart.sh` | `d51dcde6fca4abb40a4d5a606a37a5a89d138faee888fcfd0d74bd259af07d12` | [tools/spec.md](tools/spec.md) |
 | `tools/screenshot.sh` | `459635f55a4c19cc64d53f890c8fd9fa2550a1de491a0f3f42043eda53601b66` | [tools/spec.md](tools/spec.md) |
 | `tools/spec-check.sh` | `777603108ea7f8c29965ead6471c2601b784374b9101569ee2c4f32205922639` | [tools/spec.md](tools/spec.md) |
+| `tools/weather-setup.sh` | `2f32cfcaba19aa00bda5dbd2d7dc5d1043f7681b3cfd826ede93aad14ae9d08e` | [tools/spec.md](tools/spec.md) |
 | `tools/data-examples.lua` | `5c22d926b5d186d279f8de7a4341342f453688dcdf56f8479d025b7a81e0704f` | [tools/spec.md](tools/spec.md) |
