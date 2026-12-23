@@ -19,6 +19,15 @@ trap 'rm -f "$TMP_JSON"' EXIT
 CUR_SSID="$CUR_SSID" EXISTING="$EXISTING" python3 - "$TMP_JSON" <<'PY'
 import json, os, sys
 
+tty = open("/dev/tty", "r", encoding="utf-8")
+def ask(prompt):
+    sys.stdout.write(prompt)
+    sys.stdout.flush()
+    line = tty.readline()
+    if line == "":
+        raise KeyboardInterrupt()
+    return line.strip()
+
 out_path = sys.argv[1]
 cur_ssid = os.environ.get("CUR_SSID", "").strip()
 existing_raw = os.environ.get("EXISTING", "").strip()
@@ -42,13 +51,13 @@ PRESETS = [
 old_key = cfg.get("cwa_api_key") or ""
 if old_key:
     masked = old_key[:8] + "..." + old_key[-4:] if len(old_key) > 12 else "***"
-    ans = input(f"中央氣象署 CWA 授權碼（留空沿用 {masked}，輸入 - 清除）：").strip()
+    ans = ask(f"中央氣象署 CWA 授權碼（留空沿用 {masked}，輸入 - 清除）：")
     if ans == "-":
         cfg.pop("cwa_api_key", None)
     elif ans:
         cfg["cwa_api_key"] = ans
 else:
-    ans = input("中央氣象署 CWA 授權碼（CWA-...，留空則使用 Open-Meteo）：").strip()
+    ans = ask("中央氣象署 CWA 授權碼（CWA-...，留空則使用 Open-Meteo）：")
     if ans:
         cfg["cwa_api_key"] = ans
 
@@ -65,16 +74,16 @@ if cur_ssid:
     print("  2) 台中 西屯區")
     print("  3) 自訂縣市與區")
     print("  4) 略過（保留原設定）")
-    ch = input("請選擇這個 Wi-Fi 對應的地點 [1-4，預設 4]：").strip()
+    ch = ask("請選擇這個 Wi-Fi 對應的地點 [1-4，預設 4]：")
     if ch == "1":
         wifi[cur_ssid] = dict(PRESETS[0])
     elif ch == "2":
         wifi[cur_ssid] = dict(PRESETS[1])
     elif ch == "3":
-        city = input("  縣市（例如 台北、新北、台中）：").strip()
-        dist = input("  區／鄉鎮（例如 大安區、板橋區）：").strip()
-        lat = input("  緯度（選填，直接按 Enter 略過）：").strip()
-        lon = input("  經度（選填，直接按 Enter 略過）：").strip()
+        city = ask("  縣市（例如 台北、新北、台中）：")
+        dist = ask("  區／鄉鎮（例如 大安區、板橋區）：")
+        lat = ask("  緯度（選填，直接按 Enter 略過）：")
+        lon = ask("  經度（選填，直接按 Enter 略過）：")
         if city and dist:
             entry = {"city": city, "district": dist}
             if lat and lon:
