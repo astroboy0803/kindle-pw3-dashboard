@@ -29,6 +29,7 @@ function M.weather_line(city, parsed, today)
     if not parsed then return city.name .. "　尚未取得天氣" end
     local day = weather.find_day(parsed, today)
     local s = string.format("%s　%s %s", city.name, weather.desc(parsed.code), temp(parsed.temp))
+    if parsed.feels ~= nil then s = s .. string.format("（體感 %s）", temp(parsed.feels)) end
     if day then
         s = s .. string.format("　今天 %s／%s", temp(day.lo), temp(day.hi))
         if day.pop then s = s .. string.format("　降雨 %d%%", day.pop) end

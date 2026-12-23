@@ -88,7 +88,7 @@ for ts in glob.glob("specs/**/test-spec.md", recursive=True):
 patterns = [r"\b192\.168\.\d+\.\d+", r"\b10\.\d+\.\d+\.\d+\b", r"\b172\.(1[6-9]|2\d|3[01])\.\d+\.\d+",
             r"outlook\.office365\.com/owa/calendar/[0-9a-f]",
             r"[\w.+-]+@(?!example\.(com|org)\b)(?![\w.-]*noreply)[\w-]+\.[\w.-]+",
-            r"ya29\.[\w-]{10,}", r"GOCSPX-[\w-]{10,}",
+            r"ya29\.[\w-]{10,}", r"GOCSPX-[\w-]{10,}", r"CWA-[0-9A-Fa-f-]{20,}",
             r"\"refresh_token\"\s*:\s*\"1//", r"\"client_secret\"\s*:\s*\"[^\"<]{8,}",
             r"-----BEGIN [A-Z ]*PRIVATE KEY-----", r"ssh-(rsa|ed25519) AAAA",
             r"\d{6,}-[a-z0-9]{20,}\.apps\.googleusercontent\.com"]

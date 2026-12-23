@@ -85,4 +85,57 @@ end
 function M.load_cities(defaults) return M.cities(load("cities"), defaults) end
 function M.load_sources() return M.sources(load("sources")) end
 
+local function clean_loc(raw)
+    if type(raw) ~= "table" then return nil end
+    local city = nonempty(raw.city) and clip(raw.city, 6) or (nonempty(raw.name) and clip(raw.name, 6) or nil)
+    if not city then return nil end
+    local district = nonempty(raw.district) and clip(raw.district, 6) or nil
+    local lat = type(raw.lat) == "number" and raw.lat >= -90 and raw.lat <= 90 and raw.lat or nil
+    local lon = type(raw.lon) == "number" and raw.lon >= -180 and raw.lon <= 180 and raw.lon or nil
+    if not (district or (lat and lon)) then return nil end
+    return {
+        city = city,
+        district = district,
+        name = district and (city .. "・" .. district) or city,
+        lat = lat,
+        lon = lon,
+    }
+end
+
+--- raw weather_config.json → { cwa_api_key?, wifi_locations, favorites, default_location }.
+function M.weather_config(raw, defaults)
+    raw = type(raw) == "table" and raw or {}
+    defaults = type(defaults) == "table" and defaults or {}
+    local key = nonempty(raw.cwa_api_key) and raw.cwa_api_key:gsub("^%s+", ""):gsub("%s+$", "") or nil
+    local wifi = {}
+    if type(raw.wifi_locations) == "table" then
+        for ssid, loc in pairs(raw.wifi_locations) do
+            if nonempty(ssid) then
+                local c = clean_loc(loc)
+                if c then wifi[ssid] = c end
+            end
+        end
+    end
+    local favs = {}
+    local src_favs = type(raw.favorites) == "table" and #raw.favorites > 0 and raw.favorites or defaults.favorites or {}
+    for _, loc in ipairs(src_favs) do
+        if #favs >= M.MAX_CITIES then break end
+        local c = clean_loc(loc)
+        if c then
+            c.key = "fav" .. (#favs + 1)
+            favs[#favs + 1] = c
+        end
+    end
+    local def_loc = clean_loc(raw.default_location) or clean_loc(defaults.default_location)
+        or favs[1] or { city = "台北", district = nil, name = "台北", lat = 25.0330, lon = 121.5654 }
+    return {
+        cwa_api_key = key,
+        wifi_locations = wifi,
+        favorites = favs,
+        default_location = def_loc,
+    }
+end
+
+function M.load_weather_config(defaults) return M.weather_config(load("weather_config"), defaults) end
+
 return M

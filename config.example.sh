@@ -3,7 +3,7 @@
 # 見 specs/settings/spec.md。
 
 # --- 連線（tools/*.sh 使用）---
-KINDLE_IP="<KINDLE_IP>"                 # 建議在路由器設定 DHCP 保留，IP 才不會變
+KINDLE_IP=""                            # 留空會自動掃描同網段尋找 Kindle；有多台裝置或跨網段時可手動填入 IP
 KINDLE_SSH_PORT=2222                    # Kindle 上 SSH（KOReader 內附的 dropbear，開機時獨立啟動）的連接埠
 KINDLE_SSH_KEY="$HOME/.ssh/<kindle_key>"
 

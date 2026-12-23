@@ -15,16 +15,16 @@ local function fmt_coord(x)
     return string.format("%.4f", x)
 end
 
---- Open-Meteo forecast URL（單一城市）
+--- Open-Meteo forecast URL（單一城市，7 天預報＋體感溫度）
 function M.url(lat, lon)
     return "https://api.open-meteo.com/v1/forecast"
         .. "?latitude=" .. fmt_coord(lat)
         .. "&longitude=" .. fmt_coord(lon)
-        .. "&current=temperature_2m,weather_code,is_day"
+        .. "&current=temperature_2m,apparent_temperature,weather_code,is_day"
         .. "&hourly=precipitation_probability,weather_code"
-        .. "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"
+        .. "&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max"
         .. "&timezone=Asia%2FTaipei"
-        .. "&forecast_days=3"
+        .. "&forecast_days=7"
 end
 
 --------------------------------------------------------------------------
@@ -69,6 +69,7 @@ function M.parse(j)
     local cur = j.current
     if type(cur) ~= "table" then return nil, "weather: missing current" end
     local temp = util.round(cur.temperature_2m)
+    local feels = util.round(cur.apparent_temperature)
     local code = util.num(cur.weather_code)
     if temp == nil then return nil, "weather: missing current.temperature_2m" end
     if code == nil then return nil, "weather: missing current.weather_code" end
@@ -80,6 +81,7 @@ function M.parse(j)
     local dcode, dmax = arr(daily, "weather_code"), arr(daily, "temperature_2m_max")
     local dmin, dpop = arr(daily, "temperature_2m_min"), arr(daily, "precipitation_probability_max")
     if not (dcode and dmax and dmin and dpop) then return nil, "weather: missing daily fields" end
+    local dfmax, dfmin = arr(daily, "apparent_temperature_max"), arr(daily, "apparent_temperature_min")
 
     local days = {}
     for i, date in ipairs(dtime) do
@@ -88,6 +90,8 @@ function M.parse(j)
                 date = date,
                 hi = util.round(dmax[i]),
                 lo = util.round(dmin[i]),
+                feels_hi = dfmax and util.round(dfmax[i]) or nil,
+                feels_lo = dfmin and util.round(dfmin[i]) or nil,
                 pop = util.round(dpop[i]),
                 code = util.num(dcode[i]),
             }
@@ -107,6 +111,7 @@ function M.parse(j)
 
     return {
         temp = temp,
+        feels = feels,
         code = code,
         is_day = is_day_n ~= 0, -- 缺值時當白天
         time = type(cur.time) == "string" and cur.time or nil,
