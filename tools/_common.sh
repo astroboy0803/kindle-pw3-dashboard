@@ -14,7 +14,7 @@ out = subprocess.check_output(["ifconfig"]).decode(errors="ignore")
 subnets = sorted(set(re.findall(r"inet (\d+\.\d+\.\d+)\.\d+ netmask 0xffffff00", out)))
 def check(ip):
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.settimeout(0.35)
+    s.settimeout(0.8)
     try:
         return ip if s.connect_ex((ip, port)) == 0 else None
     except Exception:

@@ -12,12 +12,12 @@
 | `kindle/dashboard.koplugin/dashboard/background.lua` | `199d8b8166cceb659f5cfbbc57a36bd0907714524b54dc7c0260df107dfda958` | [background/spec.md](background/spec.md) |
 | `kindle/dashboard.koplugin/dashboard/calendar.lua` | `a787aeb6b3dab9d6ef5d95bd486c9a19e4f01217d0c70113c4ae4ecec13f31a1` | [calendar/spec.md](calendar/spec.md) |
 | `kindle/dashboard.koplugin/dashboard/cwa.lua` | `9ad1520284e126d68381376e19b822ba98f300e4102152bda5a5382f90229e7f` | [weather/spec.md](weather/spec.md) |
-| `kindle/dashboard.koplugin/dashboard/fetcher.lua` | `95cbae120f7c08c932ff2bea28452c018e98b7823de026e899ec9e87a325d6f6` | [fetcher/spec.md](fetcher/spec.md) |
+| `kindle/dashboard.koplugin/dashboard/fetcher.lua` | `7281c80e1e24536f4ab1780d7d044cd5d430da72a409a9c89a706a4f0e9cddf7` | [fetcher/spec.md](fetcher/spec.md) |
 | `kindle/dashboard.koplugin/dashboard/google.lua` | `dda01b0c7b79992d39deaefd2b0c4de8a209697a16f45ab786390b9633a42f77` | [google/spec.md](google/spec.md) |
-| `kindle/dashboard.koplugin/dashboard/http.lua` | `843c4f99fe2df7983b8a099e1f5dbb205b0d71e74f991e2102abc491ce294127` | [http/spec.md](http/spec.md) |
+| `kindle/dashboard.koplugin/dashboard/http.lua` | `a66702f34c1b286e41067639f34a986e64dc0dc540381e0ff1872dbbde68dad1` | [http/spec.md](http/spec.md) |
 | `kindle/dashboard.koplugin/dashboard/ics.lua` | `a3a12384f6be9471418e48008ac66dbb26771af7bcd2b9d88964ede9c61584f7` | [ics/spec.md](ics/spec.md) |
 | `kindle/dashboard.koplugin/dashboard/library.lua` | `c2db4f4da569ef2326024b132dca395e2d30226b230c08d7bc49b0e30d8f1508` | [library/spec.md](library/spec.md) |
-| `kindle/dashboard.koplugin/dashboard/location.lua` | `ad2ab337924fa5cef6df3faed737e2982a311ce3fb189b2125d94854a13c875b` | [weather/spec.md](weather/spec.md) |
+| `kindle/dashboard.koplugin/dashboard/location.lua` | `aaae06bcc3c0c45e9e80de6b5097cf33cffd565c6f7a00bcdb00c6c028477bba` | [weather/spec.md](weather/spec.md) |
 | `kindle/dashboard.koplugin/dashboard/panel_fetch.lua` | `61ee07662a239fe0a880847dfc58bdafae96779af9532679642b518f5f11effb` | [panel_fetch/spec.md](panel_fetch/spec.md) |
 | `kindle/dashboard.koplugin/dashboard/settings.lua` | `1c670d0d64e802f3eb44306b7cdaa332969a93ea4ae0b825fed88c8cab6e8a70` | [settings/spec.md](settings/spec.md) |
 | `kindle/dashboard.koplugin/dashboard/store.lua` | `8598ca806e8e5782e29185376e7f40f6aaee851d4f148631efc316e826dab341` | [store/spec.md](store/spec.md) |
@@ -28,7 +28,7 @@
 | `kindle/dashboard.koplugin/sample/app.lua` | `83ac22667b2acfedcc9aade3bd0a44f1019775fbb55001af3c55fa32f094af31` | [sample/spec.md](sample/spec.md) |
 | `kindle/dashboard.koplugin/sample/summary.lua` | `7769397a78020c02455c618404cadbf7b6d4d32406f15574bf8bddfee657d4fb` | [sample/spec.md](sample/spec.md) |
 | `kindle/dashboard.koplugin/tools/oauth_setup.lua` | `feeba318e9df7b8cdd9e1beaeb857bfef0a0dabe228037c704a4bfabc91a5d91` | [oauth_setup/spec.md](oauth_setup/spec.md) |
-| `tools/_common.sh` | `a433644bc5a601879db7b84c5972a8587dd440cd3cd51a054821be81523a053c` | [tools/spec.md](tools/spec.md) |
+| `tools/_common.sh` | `8c9d6eba454cc56e8bc507c13471f34465989da4eb38f2aa252cd1430cbe90fe` | [tools/spec.md](tools/spec.md) |
 | `tools/deploy.sh` | `2a84e2c77820823ab99d584e5c0f36f3370f4f04a59a91461c92c1294c3683b4` | [tools/spec.md](tools/spec.md) |
 | `tools/fetch-fonts.sh` | `7bdc03d98d4553b72b99a578d05bac2fa3918336ffa20269336142647c0592a2` | [tools/spec.md](tools/spec.md) |
 | `tools/google-auth.sh` | `3c6be677957333a41d9c49d33cc9c9127c4c4c958d88dcec0722e3fbff592a3d` | [oauth_setup/spec.md](oauth_setup/spec.md) |

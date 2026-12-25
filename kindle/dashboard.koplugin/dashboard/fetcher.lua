@@ -143,6 +143,8 @@ function M.refresh_all_locations(wcfg, now)
         logger.info("dashboard: offline, keeping cache")
         return M.load_cache()
     end
+    local healed = location.ensure_default_route()
+    if healed then logger.info("dashboard: restored default route via", healed) end
     local wx = M.refresh_locations(wcfg, now)
     local hol = M.ensure_holidays(calendar.years_needed(now))
     return build(wx, hol)
@@ -181,6 +183,8 @@ function M.refresh_all(cities, now)
         logger.info("dashboard: offline, keeping cache")
         return M.load_cache()
     end
+    local healed = location.ensure_default_route()
+    if healed then logger.info("dashboard: restored default route via", healed) end
     local wx = M.refresh_weather(cities)
     local hol = M.ensure_holidays(calendar.years_needed(now))
     return build(wx, hol)

@@ -63,19 +63,24 @@ function M.request(opts)
     return code, table.concat(sink)
 end
 
+local function redact(url)
+    if type(url) ~= "string" then return url end
+    return (url:gsub("([?&]Authorization=)[^&]+", "%1***"))
+end
+
 --- Returns decoded table, or nil + error string.
 function M.get_json(url, timeout)
     local t0 = os.time()
     local body, err = M.get(url, timeout)
     if not body then
-        logger.warn("dashboard http:", url, err)
+        logger.warn("dashboard http:", redact(url), err)
         return nil, err
     end
     local ok, data = pcall(json_decode, body)
     if not ok or type(data) ~= "table" then
         return nil, "bad json: " .. tostring(data)
     end
-    logger.dbg("dashboard http ok:", url, os.time() - t0, "s")
+    logger.dbg("dashboard http ok:", redact(url), os.time() - t0, "s")
     return data
 end
 

@@ -93,4 +93,39 @@ function M.resolve(ssid, wifi_map, ip_parsed, fallback)
     return nil
 end
 
+--- 檢查路由表是否缺少預設路由（Kindle wifid 卡在 CONNECTED_LOCAL 時的現象）。
+--- 回傳應補上的預設閘道 IP，若已有預設路由或無法判斷則回傳 nil。
+function M.needs_default_route(route_text, resolv_text)
+    if type(route_text) ~= "string" or type(resolv_text) ~= "string" then return nil end
+    if not route_text:find("wlan0", 1, true) then return nil end
+    for line in route_text:gmatch("[^\r\n]+") do
+        if line:match("^0%.0%.0%.0%s+") then return nil end
+    end
+    for line in resolv_text:gmatch("[^\r\n]+") do
+        local gw = line:match("^%s*nameserver%s+(%d+%.%d+%.%d+%.%d+)")
+        if gw and gw ~= "127.0.0.1" then return gw end
+    end
+    return nil
+end
+
+--- 若 Kindle 卡在 CONNECTED_LOCAL 缺少 0.0.0.0 預設路由，自動補上預設閘道。
+--- 純安全防呆：已有預設路由或非 Linux 環境會直接略過。
+function M.ensure_default_route()
+    local ok, gw = pcall(function()
+        local p = io.popen("/sbin/route -n 2>/dev/null || route -n 2>/dev/null")
+        if not p then return nil end
+        local rtxt = p:read("*a"); p:close()
+        local f = io.open("/etc/resolv.conf", "r")
+        if not f then return nil end
+        local dns = f:read("*a"); f:close()
+        local target = M.needs_default_route(rtxt, dns)
+        if target then
+            os.execute("/sbin/route add default gw " .. target .. " wlan0 2>/dev/null || route add default gw " .. target .. " wlan0 2>/dev/null")
+            return target
+        end
+        return nil
+    end)
+    return ok and gw or nil
+end
+
 return M

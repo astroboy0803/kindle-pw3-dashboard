@@ -56,3 +56,21 @@ describe("location.resolve", function()
         eq(r.district, "內湖區")
     end)
 end)
+
+describe("location.needs_default_route", function()
+    local resolv = "nameserver 198.51.100.1\n"
+    it("缺少 0.0.0.0 預設路由但有 wlan0 時回傳閘道 IP", function()
+        local stuck = table.concat({
+            "Kernel IP routing table",
+            "Destination     Gateway         Genmask         Flags Metric Ref    Use Iface",
+            "16.15.161.128   198.51.100.1    255.255.255.255 UGH   0      0        0 wlan0",
+            "198.51.100.0    0.0.0.0         255.255.255.0   U     0      0        0 wlan0",
+        }, "\n")
+        eq(loc.needs_default_route(stuck, resolv), "198.51.100.1")
+    end)
+    it("已有預設路由或無 wlan0 時回傳 nil", function()
+        local ok_route = "0.0.0.0         198.51.100.1    0.0.0.0         UG    0      0        0 wlan0\n"
+        eq(loc.needs_default_route(ok_route, resolv), nil)
+        eq(loc.needs_default_route("Destination\n", resolv), nil)
+    end)
+end)
